@@ -42,7 +42,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .topbar { position: sticky; top: 0; z-index: 40; background: rgba(15,24,29,.97); border-bottom: 1px solid #35444b; padding: 14px 36px; }
 .topbar-inner { max-width: 1312px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 12px; cursor: pointer; flex-shrink: 0; }
+.brand { background: transparent; border: 0; color: inherit; text-align: left; font: inherit; display: flex; align-items: center; gap: 12px; cursor: pointer; flex-shrink: 0; }
 .brand-badge { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid #b98c70; color: var(--ochre); font: 25px/1 var(--font-display); letter-spacing: -.08em; transform: skewY(-5deg); }
 .brand-title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; letter-spacing: .025em; line-height: 1.15; }
 .brand-sub { color: var(--muted); font-size: .69rem; letter-spacing: .015em; margin-top: 3px; }
@@ -253,13 +253,13 @@ button:disabled { opacity: .38; cursor: not-allowed; }
        ========================================================================= -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" id="btn-home" title="Tornar al selector d'escenaris">
+      <button type="button" class="brand" id="btn-home" aria-label="Tornar al selector d'escenaris">
         <div class="brand-badge" aria-hidden="true">MT</div>
         <div>
           <div class="brand-title">Mantenim el tipus!</div>
           <div class="brand-sub">Aventures d'assertivitat lingüística</div>
         </div>
-      </div>
+      </button>
 
       <div class="topbar-progress" aria-label="Progrés global">
         <span id="top-progress-text">0 / 18</span>
@@ -293,23 +293,23 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       </div>
 
       <div class="controls-row">
-        <div class="tabs-bar" role="tablist">
-          <button class="tab-btn active-prof" id="tab-professorat" role="tab" aria-selected="true">
+        <div class="tabs-bar" role="tablist" aria-label="Tipus d'escenari">
+          <button class="tab-btn active-prof" id="tab-professorat" role="tab" aria-selected="true" aria-controls="scenarios-grid" tabindex="0">
             <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M21 10v7"/></svg> Professorat (10)
           </button>
-          <button class="tab-btn" id="tab-alumnat" role="tab" aria-selected="false">
+          <button class="tab-btn" id="tab-alumnat" role="tab" aria-selected="false" aria-controls="scenarios-grid" tabindex="-1">
             <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M8 14h8v4H8zM5 11h14"/></svg> Alumnat (8)
           </button>
         </div>
 
         <div class="filters-bar" role="group" aria-label="Filtres d'estat">
-          <button class="filter-pill active" data-filter="all">Tots</button>
-          <button class="filter-pill" data-filter="pending">Pendents</button>
-          <button class="filter-pill" data-filter="done">Superats</button>
+          <button class="filter-pill active" data-filter="all" aria-pressed="true">Tots</button>
+          <button class="filter-pill" data-filter="pending" aria-pressed="false">Pendents</button>
+          <button class="filter-pill" data-filter="done" aria-pressed="false">Superats</button>
         </div>
       </div>
 
-      <div class="scenarios-grid" id="scenarios-grid"></div>
+      <div class="scenarios-grid" id="scenarios-grid" role="tabpanel" aria-labelledby="tab-professorat"></div>
     </section>
 
     <!-- =======================================================================
@@ -352,7 +352,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
         <div class="dialogue-box" id="dialogue-box"><div class="dialogue-content">
           <div class="dialogue-header">
             <span class="speaker-pill" id="speaker-pill">Parlant</span>
-            <button class="comic-btn btn-ochre" id="btn-hint" style="padding:5px 11px;font-size:0.82rem;">
+            <button class="comic-btn btn-ochre" id="btn-hint" aria-expanded="false" aria-controls="hint-postit" style="padding:5px 11px;font-size:0.82rem;">
               <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8M9 18h6M10 21h4"/></svg> Pista tàctica
             </button>
           </div>
@@ -366,7 +366,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
         <div class="choices-grid" id="choices-grid"></div>
 
         <!-- Retroacció immediata -->
-        <div class="feedback-panel" id="feedback-panel">
+        <div class="feedback-panel" id="feedback-panel" tabindex="-1">
           <div class="feedback-top">
             <span class="strategy-badge" id="fb-strategy">Assertivitat lingüística</span>
             <div class="deltas-row" id="fb-deltas"></div>
@@ -379,7 +379,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
         </div>
 
         <!-- Resum d'escena -->
-        <div class="summary-card" id="summary-card">
+        <div class="summary-card" id="summary-card" tabindex="-1">
           <h2 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:4px;" id="sum-title">Escena completada!</h2>
           <p style="font-size:0.9rem;color:var(--muted);" id="sum-sub"></p>
           <div class="summary-grid">
@@ -403,7 +403,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
     <!-- =======================================================================
          VISTA 3: INFORME FINAL IMPRIMIBLE I COMPARTIBLE
          ======================================================================= -->
-    <section id="view-report" class="view">
+    <section id="view-report" class="view" tabindex="-1">
       <div class="report-wrap">
         <div class="report-toolbar">
           <button class="comic-btn btn-cream" id="btn-report-back">← Tornar al mapa</button>
@@ -752,7 +752,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             dialogue: '«Es que me da vergüenza hablar en catalán porque me trabo...»',
             hint: 'Treu ferro a la perfecció gramatical i crea un espai segur perquè s\'animi a xerrar sense por.',
             choices: [
-              { text: '«Escolta, aquí ningú no passa examen! Si t\'encalles amb una paraula, la cercam junts i riem una estona. Prova-ho amb mi sense pressió!»', type: 'assertive', d: [18, 18, 18], mood: 'somrient', react: '«Haha, vale... idò ho intentaré amb el guió!»', fb: 'Brutal! Has transformat la vergonya en seguretat oral.' },
+              { text: '«Escolta, aquí ningú no passa examen! Si t\'encalles amb una paraula, la cercam junts i riem una estona. Prova-ho amb mi sense pressió!»', type: 'assertive', d: [18, 18, 18], mood: 'somrient', react: '«Haha, vale... idò ho intentaré amb el guió!»', fb: 'Oferir ajuda sense exigir perfecció pot crear un entorn més segur per practicar; la confiança es construeix amb temps.' },
               { text: '«No passa res, fes l\'exposició en castellà i així no pateixes.»', type: 'submissive', d: [-18, 5, -15], mood: 'somrient', react: '«¡Genial, qué alivio!»', fb: 'La permissivitat li estalvia el repte però l\'allunya del català.' },
               { text: '«A 3r d\'ESO ja no hauries de tenir vergonya de parlar català!»', type: 'rigid', d: [5, -20, -12], mood: 'tens', react: '«Ya, ya lo sé...»', fb: 'Retreure la inseguretat només la fa més gran.' },
               { text: '«Ja aniràs millorant amb el temps, no t\'hi amoïnis.»', type: 'evasive', d: [4, 2, -4], mood: 'neutral', react: '«Bueno, gracias profe.»', fb: 'Un petit gest actiu hauria tingut molt més impacte.' }
@@ -811,8 +811,8 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             dialogue: '«Perdone, ¿puede hacer la reunión en castellano? Aquí hay familias de fuera y tenemos derecho a entenderlo todo.»',
             hint: 'Garanteix el dret a la comprensió sense abandonar el català: ofereix el resum escrit i aclariments puntuals amb to serè.',
             choices: [
-              { text: '«Gràcies per dir-ho, Ricardo! Farem la reunió en català tal com marca el projecte del centre, però he preparat un resum clar amb totes les dates i, si qualque punt no s\'entén, m\'aturau o ho repassam al final.»', type: 'assertive', d: [20, 18, 20], mood: 'somrient', react: '«Ah, con el resumen y pudiendo preguntar al final me quedo tranquilo, gracias.»', fb: 'Tècnica TELP de manual! Has resolt la comprensió i desactivat el conflicte.' },
-              { text: '«Sí, claro, no hay problema, la hacemos en castellano para que todos estemos cómodos.»', type: 'submissive', d: [-20, 8, -20], mood: 'somrient', react: '«¡Mucho mejor, así sí!»', fb: 'Una sola petició ha fet desaparèixer el català de tota la reunió.' },
+              { text: '«Gràcies per dir-ho, Ricardo! Farem la reunió en català tal com marca el projecte del centre, però he preparat un resum clar amb totes les dates i, si qualque punt no s\'entén, m\'aturau o ho repassam al final.»', type: 'assertive', d: [20, 18, 20], mood: 'somrient', react: '«Gracias. ¿Podemos repasar también las fechas? Algunas palabras no las he entendido.»', fb: 'Oferir un resum i aturar-se davant els dubtes ajuda les famílies a seguir la reunió. Comprova què necessiten abans de donar per resolta la comprensió.' },
+              { text: '«Sí, claro, no hay problema, la hacemos en castellano para que todos estemos cómodos.»', type: 'assertive', d: [-20, 8, -20], mood: 'somrient', react: '«¡Mucho mejor, así sí!»', fb: 'Una sola petició ha fet desaparèixer el català de tota la reunió.' },
               { text: '«El català és oficial a Mallorca i a l\'institut les reunions són en català, li agradi o no.»', type: 'rigid', d: [8, -28, -15], mood: 'tens', react: '«Vaya educación... hablaré con dirección.»', fb: 'Convertir una qüestió de comprensió en un pols legal enverina la tutoria.' },
               { text: 'Fas mitja reunió en castellà i mitja en català traduint cada frase.', type: 'evasive', d: [-5, -10, -8], mood: 'dubtos', react: '«Qué larga se está haciendo esta reunión...»', fb: 'Traduir-ho tot esgota el grup i envia el missatge que el català és redundant.' }
             ]
@@ -821,11 +821,11 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             caption: 'Aula 2B · 18:45 h · Final de la reunió',
             speaker: 'En Ricardo (pare de 2n d\'ESO)',
             mood: 'neutral',
-            dialogue: '«Oiga, pues al final lo he entendido casi todo. Solo me queda una duda con las fechas de las recuperaciones...»',
+            dialogue: '«Tengo una duda con las fechas de las recuperaciones; ¿me las puede explicar otra vez?»',
             hint: 'Aprofita el bon clima per aclarir el dubte en català pausat i agrair la seva participació.',
             choices: [
-              { text: '«Quina alegria! Idò miri, les recuperacions són la setmana del 15 de juny; li ho apunt aquí mateix al full perquè ho tengui ben clar. Gràcies per venir!»', type: 'assertive', d: [18, 18, 18], mood: 'somrient', react: '«¡Perfecto, apuntado! ¡Bona tarda!»', fb: 'Fins i tot s\'ha acomiadat en català! Quan hi ha calidesa, les resistències cauen.' },
-              { text: '«Son el 15 de junio, no se preocupe que se lo escribo en español.»', type: 'submissive', d: [-15, 5, -12], mood: 'neutral', react: '«Gracias, adiós.»', fb: 'Has cedit just al final quan ja t\'havia dit que t\'entenia!' },
+              { text: '«Quina alegria! Idò miri, les recuperacions són la setmana del 15 de juny; li ho apunt aquí mateix al full perquè ho tengui ben clar. Gràcies per venir!»', type: 'assertive', d: [18, 18, 18], mood: 'somrient', react: '«Gracias, con la fecha escrita lo revisaré en casa.»', fb: 'Reformular i escriure la data són ajudes útils. Pregunta si ha quedat clar i, si cal, cerca una altra manera d\'explicar-ho.' },
+              { text: '«Són la setmana del 15 de juny; l\'hi escric. Si ho prefereix, li puc explicar aquest punt en castellà.»', type: 'submissive', d: [12, 16, 16], mood: 'neutral', react: '«Gracias, con la fecha escrita me basta; si tengo otra duda se lo pregunto.»', fb: 'Oferir una explicació en una altra llengua quan és necessària pot facilitar l\'accés a informació important; convé preguntar què necessita la família.' },
               { text: '«Ja ho posa ben clar al dossier, només cal llegir-lo.»', type: 'rigid', d: [4, -20, -10], mood: 'tens', react: '«Vale, perdona por preguntar...»', fb: 'La sequedat espatlla el bon treball del primer torn.' },
               { text: 'Li assenyales la data al paper sense dir res.', type: 'evasive', d: [0, -8, -5], mood: 'dubtos', react: '«Vale, gracias.»', fb: 'Una paraula amable en català tanca molt millor la trobada.' }
             ]
@@ -884,7 +884,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             hint: 'No sonis a policia lingüístic! Proposa-li una solució encara més ràpida en català (Llista.cat, 3Cat/EVA, IB3 o IA).',
             choices: [
               { text: '«T\'entenc, anam de bòlit! Però a Llista.cat i a 3Cat hi ha càpsules de ciència en català brutals, i si vols en 2 minuts passem el guió per la IA perquè ens generi les activitats en estàndard balear!»', type: 'assertive', d: [18, 18, 20], mood: 'sorpres', react: '«Ostres, no coneixia Llista.cat! Passa\'m l\'enllaç ara mateix!»', fb: 'Has substituït la queixa per una solució pràctica i engrescadora.' },
-              { text: '«Sí, posa\'ls en castellà, total els alumnes ja ho entenen.»', type: 'submissive', d: [-18, 8, -18], mood: 'somrient', react: '«Genial, feina feta!»', fb: 'Aquesta comoditat explica per què més del 50 % dels recursos digitals acaben en castellà.' },
+              { text: '«Sí, posa\'ls en castellà, total els alumnes ja ho entenen.»', type: 'submissive', d: [-18, 8, -18], mood: 'somrient', react: '«Genial, feina feta!»', fb: 'Fer servir el vídeo pot resoldre una necessitat immediata. Si hi ha temps, cercar alternatives en català també pot ampliar els recursos disponibles.' },
               { text: '«Això incompleix el PLC! Hauries d\'haver cercat els vídeos en català abans de venir!»', type: 'rigid', d: [8, -24, -14], mood: 'tens', react: '«Idò cerca\'ls tu, que sembles tan sobrat de temps!»', fb: 'Fiscalitzar els companys genera rebuig i bloqueja el departament.' },
               { text: '«Bé, fes com vegis, jo a la meva classe ja cercaré qualque cosa.»', type: 'evasive', d: [2, -4, -10], mood: 'neutral', react: '«Val, cadascú el seu.»', fb: 'Treballar aïllats impedeix millorar la coherència de centre.' }
             ]
@@ -968,7 +968,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             dialogue: '«Gràcies per abans! Quan em xerren en castellà gir automàticament per por de perdre\'ls...»',
             hint: 'Empatitza amb ella i dona-li seguretat: els joves entenen el català perfectament.',
             choices: [
-              { text: '«Ens passa a tots, Tònia! Aquí t\'entenen al 100 % i els va genial veure que el teatre i l\'humor brillen en català. Jo t\'ajut a estirar el fil!»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«M\'encanta! A la segona part mantindré el català a tope!»', fb: 'Empoderar els monitors multiplica l\'impacte a tots els instituts on van!' },
+              { text: '«Ens passa a molts, Tònia. Podem comprovar si el grup et segueix i reformular quan calgui; jo t\'ajud a mantenir el fil en català.»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«Gràcies. Si veig cares de dubte, m\'aturaré a explicar-ho d\'una altra manera.»', fb: 'Col·laborar i comprovar la comprensió pot ajudar a mantenir el català i adaptar el taller al grup.' },
               { text: '«No pateixis, si veus que no et segueixen fes-ho en castellà.»', type: 'submissive', d: [-18, 8, -15], mood: 'somrient', react: '«Uf, quin descans!»', fb: 'Has anul·lat el teu propi encert inicial.' },
               { text: '«Vigila, que si no ho posarem a l\'informe de l\'empresa.»', type: 'rigid', d: [5, -24, -12], mood: 'tens', react: '«Val, no cal amenaçar...»', fb: 'La por mai no genera dinamització alegre.' },
               { text: '«Bé, fes com vegis, torn a seure.»', type: 'evasive', d: [0, -4, -6], mood: 'neutral', react: '«Fins ara...»', fb: 'Un cop de mà còmplice garanteix l\'èxit.' }
@@ -1137,7 +1137,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             dialogue: '«Oye, me muero de vergüenza... quiero hacer la exposición en catalán pero seguro que me trabo y la gente se ríe.»',
             hint: 'Valida els seus nervis i treu importància a fer alguna falta: parlar és comunicar-se, no recitar un diccionari!',
             choices: [
-              { text: '«T\'entenc totalment, a tothom li fa respecte! Però ningú no es riurà; si t\'encalles amb una paraula, em mires a mi i et tir un cable. Ho faràs súper bé!»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«¿En serio? Uf, así me quedo mucho más tranquila!»', fb: 'Has creat una xarxa de seguretat oral impecable!' },
+              { text: '«T\'entenc, fer una exposició pot fer respecte. Si t\'encalles, em pots mirar i t\'ajudaré; i si algú es riu, ho podem comentar amb la profe.»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«¿En serio? Uf, así me quedo mucho más tranquila!»', fb: 'Oferir suport concret i preveure què fer si hi ha burles pot donar confiança, sense prometre que no n\'hi haurà.' },
               { text: '«No pateixis, fes-la en castellà i t\'estalvies passar mal tràngol.»', type: 'submissive', d: [-18, 6, -15], mood: 'neutral', react: '«Bueno, quizá es más fácil...»', fb: 'Sobreprotegir-la manté viva la seva inseguretat.' },
               { text: '«Si fa deu anys que estudies català, ja l\'hauries de dominar!»', type: 'rigid', d: [4, -26, -16], mood: 'tens', react: '«Gracias por los ánimos, eh...»', fb: 'Jutjar multiplica el bloqueig.' },
               { text: '«Tranquil·la, passa ràpid i ja està.»', type: 'evasive', d: [2, 0, -4], mood: 'dubtos', react: '«Uf, ojalá...»', fb: 'Un oferiment concret d\'ajuda tranquil·litza molt més.' }
@@ -1174,21 +1174,21 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             hint: 'Aplica la «Pole position»! Saluda en Dani amb alegria en català i entra a la partida.',
             choices: [
               { text: '«Iep, Dani, benvingut a l\'equip! A veure si és veritat que ets un crack! Tiram al centre i jo vos cobresc l\'esquena!»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«¡Jaja, claro! ¡Cúbreme que voy a saco!»', fb: 'Has normalitzat el català en un entorn gamer amb energia!' },
-              { text: '«¡Hola Dani, encantado! Venga, te cubro en el centro.»', type: 'submissive', d: [-18, 6, -15], mood: 'somrient', react: '«¡Vamos allá!»', fb: 'L\'oci digital és on més ràpid es perd el català.' },
+              { text: '«¡Hola Dani, encantado! Venga, te cubro en el centro.»', type: 'assertive', d: [-18, 6, -15], mood: 'somrient', react: '«¡Vamos allá!»', fb: 'L\'oci digital és on més ràpid es perd el català.' },
               { text: '«Pau, si convides gent que no parla català, surt del servidor.»', type: 'rigid', d: [4, -28, -18], mood: 'tens', react: '«Tio, qué borde...»', fb: 'Excloure mai no ajuda la llengua.' },
               { text: 'Et silencies el micro tota la partida.', type: 'evasive', d: [0, -10, -10], mood: 'dubtos', react: '«¿Se te ha roto el micro?»', fb: 'Callar fa invisible el català.' }
             ]
           },
           {
             caption: 'Discord · 19:52 h · Victòria d\'equip!',
-            speaker: 'En Pau (company de partida)',
+            speaker: 'En Dani (company de partida)',
             mood: 'somrient',
-            dialogue: '«¡Victoria! Oye Dani, ¿entiendes bien a este en catalán o te lías?»',
-            hint: 'Fes broma còmplice i recorda que hi ha comunitats senceres com Gaming.cat!',
+            dialogue: '«Algunas indicaciones de la partida no las he entendido. ¿Me las puedes explicar otra vez?»',
+            hint: 'Demana què no ha entès i cerca una manera de fer-vos entendre sense donar-ho per fet.',
             choices: [
-              { text: '«Hahaha, si hem guanyat és que m\'ha entès al 100 %! I si qualque paraula no s\'entén, classes de mallorquí gratis mentre pujam de nivell!»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«¡Jajaja, trato hecho! ¡Som-hi una altra!»', fb: 'Victòria magistral amb humor i zero complexos!' },
-              { text: '«Perdona Dani, si et molesta parl en castellà a la següent.»', type: 'submissive', d: [-18, 0, -15], mood: 'neutral', react: '«Bueno, como quieras.»', fb: 'Demanar perdó per la teva llengua la fa semblar una molèstia.' },
-              { text: '«Clar que m\'entén, només faltaria!»', type: 'rigid', d: [5, -16, -6], mood: 'tens', react: '«Tampoco te pongas así...»', fb: 'Amb un somriure hauria sonat molt millor.' },
+              { text: '«Gràcies per dir-ho, Dani! Quines indicacions t\'han costat? Les puc repetir més a poc a poc o explicar-les d\'una altra manera.»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«La de cubrir la entrada. Si me la explicas otra vez, lo intento.»', fb: 'Comprovar la comprensió i reformular permet mantenir el català sense deixar ningú fora. Pot ser necessari cercar altres suports.' },
+              { text: '«Si una indicació urgent no s\'entén, te la dic en castellà i després, si vols, la repetim en català.»', type: 'submissive', d: [10, 16, 14], mood: 'neutral', react: '«Vale, así puedo seguir la partida y aprender alguna expresión.»', fb: 'Adaptar una indicació urgent a la llengua que l\'altra persona entén pot ser una bona decisió. Després podeu reprendre el català si us va bé.' },
+              { text: '«Clar que m\'entén, només faltaria!»', type: 'rigid', d: [5, -16, -6], mood: 'tens', react: '«Tampoco te pongas así...»', fb: 'Donar per feta la comprensió impedeix saber què necessita en Dani.' },
               { text: '«Ja pleg que he de sopar, adeu!»', type: 'evasive', d: [0, -4, -6], mood: 'neutral', react: '«Hasta mañana.»', fb: 'Has marxat just quan anava genial!' }
             ]
           }
@@ -1209,7 +1209,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             dialogue: '«Hola... estoy un poco perdido buscando el aula de Música.»',
             hint: 'No pressuposis que no t\'entendrà! Saluda\'l en català clar, a poc a poc i com a bon amic.',
             choices: [
-              { text: '«Hola, Omar! Benvingut! Jo som n\'Àlex. L\'aula de Música és aquí dalt, a la segona planta; si vols t\'hi acompany ara mateix!»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«¡Sí, por favor! Segunda planta, ¡entendido!»', fb: 'Tracte d\'igual a igual i acollida càlida en català!' },
+              { text: '«Hola, Omar! Benvingut! Jo som n\'Àlex. L\'aula de Música és aquí dalt, a la segona planta; si vols t\'hi acompany ara mateix!»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«Gracias. ¿Segunda planta es arriba? Todavía no entiendo algunas palabras.»', fb: 'L\'acollida en català pot anar acompanyada de gestos, explicacions i una comprovació de la comprensió. No cal pressuposar què entén.' },
               { text: '«¡Hola Omar! Te hablo en español para que no te líes con el catalán.»', type: 'submissive', d: [-18, 8, -15], mood: 'somrient', react: '«Gracias, qué amable.»', fb: 'Sense voler, l\'aïlles del català des del primer minut.' },
               { text: '«Aquí has de parlar català si vols aprovar!»', type: 'rigid', d: [4, -28, -18], mood: 'tens', react: '«Perdón, es mi primer día...»', fb: 'Acollir amb pressió genera rebuig.' },
               { text: 'Assenyales les escales sense dir res.', type: 'evasive', d: [0, -14, -10], mood: 'dubtos', react: '«Vale, gracias...»', fb: 'La indiferència no acull ningú.' }
@@ -1219,10 +1219,10 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             caption: 'Escales · 08:53 h · Camí de Música',
             speaker: 'N\'Omar (company nouvingut)',
             mood: 'somrient',
-            dialogue: '«Me gusta que me hables en catalán, porque fuera de clase nadie me lo habla... ¿puedo practicar contigo?»',
+            dialogue: '«Quiero aprender catalán, pero todavía me cuesta entender algunas palabras. ¿Puedo practicar contigo?»',
             hint: 'Proposa un intercanvi d\'igual a igual valorant també la seva llengua d\'origen!',
             choices: [
-              { text: '«I tant, Omar! A partir d\'avui som la teva parella lingüística oficial: tu m\'ensenyes paraules de la teva llengua i jo t\'enseny el millor mallorquí del pati!»', type: 'assertive', d: [20, 18, 20], mood: 'somrient', react: '«¡Trato hecho! ¡Moltes gràcies, amic!»', fb: 'Intercanvi preciós que crea estima mútua!' },
+              { text: '«I tant, Omar! Si vols practicam junts, i quan alguna paraula no s\'entengui la cercam o l\'explicam d\'una altra manera. Què et va millor?»', type: 'assertive', d: [20, 18, 20], mood: 'somrient', react: '«Gracias. Si hablas un poco más despacio, lo puedo intentar.»', fb: 'Preguntar com prefereix practicar i adaptar el ritme respecta les seves necessitats sense renunciar a oferir-li el català.' },
               { text: '«Sí, però quan estiguem amb la colla xerrarem en castellà per anar ràpid.»', type: 'submissive', d: [-16, 0, -15], mood: 'neutral', react: '«Ah, vale...»', fb: 'Parlar català «d\'amagat» li resta valor social.' },
               { text: '«Sí, però et corregiré cada falta perquè n\'aprenguis bé!»', type: 'rigid', d: [4, -20, -10], mood: 'tens', react: '«Uf, qué presión...»', fb: 'Corregir sense parar talla les ales.' },
               { text: '«Ja ho veurem si tenim temps...»', type: 'evasive', d: [0, -6, -6], mood: 'neutral', react: '«Vale...»', fb: 'Has deixat escapar una oportunitat d\'or.' }
@@ -1236,16 +1236,16 @@ button:disabled { opacity: .38; cursor: not-allowed; }
         title: 'El pòdcast i el mite de les views',
         synopsis: 'Una amiga rebutja fer el TikTok/pòdcast en català perquè «només ho veurà la padrina». Desmunta el prejudici.',
         techTitle: 'Prestigi digital i comunitat fidel',
-        techDesc: 'En castellà competeixes contra milions de canals idèntics; en català (#estiktokat, EVA, Llista.cat) destaques amb una comunitat fidel.',
+        techDesc: 'Cercar comunitats, provar formats i compartir contingut en català pot ajudar a trobar públic, tot i que cap resultat no està garantit.',
         turns: [
           {
             caption: 'Estudi de ràdio · 12:20 h · Preparant l\'episodi 1',
             speaker: 'Na Paula (aspirant a influencer)',
             mood: 'dubtos',
             dialogue: '«Tio, hagámoslo en castellano! En catalán solo lo va a ver nuestra padrina; en castellano nos hacemos virales!»',
-            hint: 'Desmunta el mite amb ironia i lògica de xarxes: en català hi ha menys competència i públic súper fidel!',
+            hint: 'Proposa fer una prova i cercar comunitats interessades, sense donar per garantida l\'audiència.',
             choices: [
-              { text: '«Hahaha, ja m\'agrada el m\'agrada de la padrina! Però en castellà hi ha 10 milions de pòdcasts iguals; en català amb #estiktokat i humor mallorquí destacam a l\'instant!»', type: 'assertive', d: [18, 18, 20], mood: 'sorpres', react: '«Ostras, visto así tiene sentido... ¡en castellano competimos contra medio mundo!»', fb: 'Màrqueting digital pur i zero sermons!' },
+              { text: '«La padrina ja seria una seguidora! Podem provar de fer-lo en català i cercar comunitats que comparteixin els nostres interessos. Després miram com funciona.»', type: 'assertive', d: [18, 18, 20], mood: 'sorpres', react: '«Puede ser. Probemos un episodio y vemos si encontramos público.»', fb: 'Fer una prova i cercar comunitats pot ajudar a trobar públic, encara que cap llengua garanteix l\'audiència.' },
               { text: '«Tens raó, fem-lo en castellà a veure si petam TikTok.»', type: 'submissive', d: [-18, 8, -18], mood: 'somrient', react: '«¡A por el millón de views!»', fb: 'Es perd un espai clau de prestigi juvenil.' },
               { text: '«La ràdio és en català per norma! Si no t\'agrada, marxa!»', type: 'rigid', d: [8, -24, -14], mood: 'tens', react: '«Pues hazlo tú solo...»', fb: 'Imposar sense il·lusionar fa perdre companys.' },
               { text: '«Fem la meitat en castellà i la meitat en català...»', type: 'evasive', d: [-5, 0, -10], mood: 'neutral', react: '«Quedarà raro...»', fb: 'Apostar pel català dona personalitat pròpia.' }
@@ -1255,10 +1255,10 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             caption: 'Estudi de ràdio · 12:25 h · Triant l\'estil',
             speaker: 'Na Paula (aspirant a influencer)',
             mood: 'neutral',
-            dialogue: '«Vale, em convencen les dades! Però no vull que soni a documental avorrit de classe, eh!»',
+            dialogue: '«Vale, podem provar-ho! Però no vull que soni a documental avorrit de classe, eh!»',
             hint: 'Reivindica el català fresc, l\'humor mallorquí i la música urbana actual.',
             choices: [
-              { text: '«Ni pensar-hi! Ho feim com xerram nosaltres: ritme ràpid, humor mallorquí i música de Maria Jaume, Antònia Font o The Tyets! Veuràs quin èxit!»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«Brutal! Posa a gravar que començam ja!»', fb: 'Creativitat + català viu = èxit assegurat!' },
+              { text: '«Ni pensar-hi! Ho feim com xerram nosaltres: ritme ràpid, humor mallorquí i música que puguem utilitzar amb permís. A veure què en surt!»', type: 'assertive', d: [18, 18, 20], mood: 'somrient', react: '«M\'agrada la idea. Gravem una prova i després l\'escoltam?»', fb: 'Un estil proper i una prova curta poden ajudar-vos a trobar la vostra veu. L\'èxit dependrà de molts factors.' },
               { text: '«Les bromes les podem fer en castellà perquè facin més gràcia.»', type: 'submissive', d: [-18, 0, -15], mood: 'neutral', react: '«Sí, mejor...»', fb: 'Reservar l\'humor al castellà reforça la diglòssia.' },
               { text: '«Ha de ser súper formal perquè ens posi bona nota la profe.»', type: 'rigid', d: [4, -20, -10], mood: 'tens', react: '«Uf, qué pereza...»', fb: 'La rigidesa mata l\'atractiu juvenil.' },
               { text: '«Ja improvisarem sobre la marxa...»', type: 'evasive', d: [4, 0, 0], mood: 'neutral', react: '«A ver qué sale.»', fb: 'Els referents frescos engresquen molt més.' }
@@ -1281,8 +1281,8 @@ button:disabled { opacity: .38; cursor: not-allowed; }
             dialogue: '«Vamos fatal de tiempo: hagamos las diapositivas en castellano y mañana delante de la clase lo traducimos a ojo, ¿vale?»',
             hint: 'Sigues pragmàtic: traduir a ull davant tothom és garantia d\'encallar-se! Fer-ho directament en català dona calma.',
             choices: [
-              { text: '«Uff, Lucía, si traduïm a ull demà ens trabarem segur! Feim-lo directament en català ara —en 15 minuts ho tenim— i demà anam sobrats!»', type: 'assertive', d: [18, 18, 20], mood: 'sorpres', react: '«Tienes razón, si traduzco a ojo me pongo súper nerviosa...»', fb: 'Pragmatisme guanyador sense sonar fiscalitzador!' },
-              { text: '«Bueno, vale, fem-lo en castellà i demà improvisam.»', type: 'submissive', d: [-18, 6, -15], mood: 'somrient', react: '«¡Genial, acabamos antes!»', fb: 'Demà acabareu exposant en castellà o passant nervis.' },
+              { text: '«Si traduïm a ull demà ens podem encallar. Què us sembla si intentam fer les diapositives en català ara i ens repartim la feina?»', type: 'assertive', d: [18, 18, 20], mood: 'sorpres', react: '«Tienes razón, si traduzco a ojo me pongo súper nerviosa...»', fb: 'Pragmatisme guanyador sense sonar fiscalitzador!' },
+              { text: '«Bueno, vale, fem-lo en castellà i demà improvisam.»', type: 'submissive', d: [-18, 6, -15], mood: 'somrient', react: '«¡Genial, acabamos antes!»', fb: 'Preparar l\'exposició en la llengua en què es presentarà pot evitar una traducció improvisada; el temps i els suports disponibles també compten.' },
               { text: '«No! La profe ho vol en català i no vull baixar nota per culpa teva!»', type: 'rigid', d: [8, -24, -12], mood: 'tens', react: '«Qué simpático... hazlo tú.»', fb: 'Posar-te exigent espatlla el treball en equip.' },
               { text: '«Fes tu les teves en castellà i jo les meves en català.»', type: 'evasive', d: [0, -6, -10], mood: 'neutral', react: '«Vale...»', fb: 'Un treball bilingüe a trossos perd coherència.' }
             ]
@@ -1415,6 +1415,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
     function switchView(viewId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
+      if (viewId === 'view-hub') document.getElementById(`tab-${activeTab}`).focus();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1514,6 +1515,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       document.getElementById('dialogue-text').textContent = turn.dialogue;
       document.getElementById('hint-text').textContent = turn.hint;
       document.getElementById('hint-postit').classList.remove('open');
+      document.getElementById('btn-hint').setAttribute('aria-expanded', 'false');
       document.getElementById('dialogue-box').style.display = 'block';
       document.getElementById('feedback-panel').classList.remove('open');
 
@@ -1536,6 +1538,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       grid.querySelectorAll('.choice-btn').forEach(btn => {
         btn.addEventListener('click', () => handleChoice(Number(btn.dataset.idx)));
       });
+      grid.querySelector('.choice-btn')?.focus();
     }
 
     function handleChoice(idx) {
@@ -1580,6 +1583,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
 
       const nextBtn = document.getElementById('btn-next-turn');
       nextBtn.textContent = currentTurnIdx < currentScene.turns.length - 1 ? 'Següent torn →' : 'Veure resum d\'escena →';
+      fb.focus();
     }
 
     function finishScenario() {
@@ -1606,6 +1610,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       nextBtn.dataset.nextId = nextSc.id;
 
       document.getElementById('summary-card').classList.add('open');
+      document.getElementById('summary-card').focus();
     }
 
     /* =========================================================================
@@ -1692,6 +1697,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       SoundFX.play('click');
       renderReport();
       switchView('view-report');
+      document.getElementById('view-report').focus();
     });
 
     document.getElementById('tab-professorat').addEventListener('click', () => {
@@ -1699,6 +1705,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       activeTab = 'professorat';
       document.getElementById('tab-professorat').className = 'tab-btn active-prof';
       document.getElementById('tab-alumnat').className = 'tab-btn';
+      updateTabs();
       renderHub();
     });
 
@@ -1707,14 +1714,37 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       activeTab = 'alumnat';
       document.getElementById('tab-alumnat').className = 'tab-btn active-alum';
       document.getElementById('tab-professorat').className = 'tab-btn';
+      updateTabs();
       renderHub();
+    });
+
+    function updateTabs() {
+      ['professorat', 'alumnat'].forEach(name => {
+        const tab = document.getElementById(`tab-${name}`);
+        const selected = name === activeTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      document.getElementById('scenarios-grid').setAttribute('aria-labelledby', `tab-${activeTab}`);
+    }
+    document.querySelector('.tabs-bar').addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const target = e.key === 'Home' ? 'professorat' : e.key === 'End' ? 'alumnat' : activeTab === 'professorat' ? 'alumnat' : 'professorat';
+      const tab = document.getElementById(`tab-${target}`);
+      tab.click();
+      tab.focus();
     });
 
     document.querySelectorAll('.filter-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         SoundFX.play('click');
         activeFilter = btn.dataset.filter;
-        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-pill').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.setAttribute('aria-pressed', 'true');
         btn.classList.add('active');
         renderHub();
       });
@@ -1722,7 +1752,8 @@ button:disabled { opacity: .38; cursor: not-allowed; }
 
     document.getElementById('btn-hint').addEventListener('click', () => {
       SoundFX.play('hint');
-      document.getElementById('hint-postit').classList.toggle('open');
+      const open = document.getElementById('hint-postit').classList.toggle('open');
+      document.getElementById('btn-hint').setAttribute('aria-expanded', String(open));
     });
 
     document.getElementById('btn-next-turn').addEventListener('click', () => {
@@ -1745,18 +1776,32 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       startScenario(e.currentTarget.dataset.nextId);
     });
 
+    // Modal de reinici: conserva i retorna el focus, i el manté dins el diàleg.
+    const resetModal = document.getElementById('reset-modal');
+    const resetButton = document.getElementById('btn-reset');
+    function closeResetModal() {
+      resetModal.classList.remove('open');
+      resetButton.focus();
+    }
+    resetModal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); closeResetModal(); return; }
+      if (e.key !== 'Tab') return;
+      const buttons = Array.from(resetModal.querySelectorAll('button:not(:disabled)'));
+      const first = buttons[0], last = buttons[buttons.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     // Modal de reinici (sense confirm)
     document.getElementById('btn-reset').addEventListener('click', () => {
       SoundFX.play('click');
-      document.getElementById('reset-modal').classList.add('open');
+      resetModal.classList.add('open');
+      document.getElementById('btn-reset-cancel').focus();
     });
-    document.getElementById('btn-reset-cancel').addEventListener('click', () => {
-      document.getElementById('reset-modal').classList.remove('open');
-    });
+    document.getElementById('btn-reset-cancel').addEventListener('click', closeResetModal);
     document.getElementById('btn-reset-confirm').addEventListener('click', () => {
       progress = { completed: {} };
       saveProgress();
-      document.getElementById('reset-modal').classList.remove('open');
+      closeResetModal();
       renderHub();
       switchView('view-hub');
       showToast('Progrés reiniciat correctament.');

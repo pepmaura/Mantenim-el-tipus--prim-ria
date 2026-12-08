@@ -42,7 +42,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
 .topbar { position: sticky; top: 0; z-index: 40; background: rgba(15,24,29,.97); border-bottom: 1px solid #35444b; padding: 14px 36px; }
 .topbar-inner { max-width: 1312px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 24px; }
-.brand { display: flex; align-items: center; gap: 12px; cursor: pointer; flex-shrink: 0; }
+.brand { background: transparent; border: 0; color: inherit; text-align: left; font: inherit; display: flex; align-items: center; gap: 12px; cursor: pointer; flex-shrink: 0; }
 .brand-badge { width: 43px; height: 43px; display: grid; place-items: center; border: 1px solid #b98c70; color: var(--ochre); font: 25px/1 var(--font-display); letter-spacing: -.08em; transform: skewY(-5deg); }
 .brand-title { font-family: var(--font-display); font-weight: 400; text-transform: uppercase; font-size: 1.35rem; letter-spacing: .025em; line-height: 1.15; }
 .brand-sub { color: var(--muted); font-size: .69rem; letter-spacing: .015em; margin-top: 3px; }
@@ -253,13 +253,13 @@ button:disabled { opacity: .38; cursor: not-allowed; }
        ========================================================================= -->
   <header class="topbar">
     <div class="topbar-inner">
-      <div class="brand" id="btn-home" title="Tornar al selector d'escenaris">
+      <button type="button" class="brand" id="btn-home" aria-label="Tornar al selector d'escenaris">
         <div class="brand-badge" aria-hidden="true">MT</div>
         <div>
           <div class="brand-title">Mantenim el tipus!</div>
           <div class="brand-sub">Aventures d'assertivitat lingüística</div>
         </div>
-      </div>
+      </button>
 
       <div class="topbar-progress" aria-label="Progrés global">
         <span id="top-progress-text">0 / 18</span>
@@ -293,23 +293,23 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       </div>
 
       <div class="controls-row">
-        <div class="tabs-bar" role="tablist">
-          <button class="tab-btn active-prof" id="tab-professorat" role="tab" aria-selected="true">
+        <div class="tabs-bar" role="tablist" aria-label="Tipus d'escenari">
+          <button class="tab-btn active-prof" id="tab-professorat" role="tab" aria-selected="true" aria-controls="scenarios-grid" tabindex="0">
             <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="m3 9 9-5 9 5-9 5-9-5Z"/><path d="M6 11v6c4 3 8 3 12 0v-6M21 10v7"/></svg> Professorat (10)
           </button>
-          <button class="tab-btn" id="tab-alumnat" role="tab" aria-selected="false">
+          <button class="tab-btn" id="tab-alumnat" role="tab" aria-selected="false" aria-controls="scenarios-grid" tabindex="-1">
             <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><rect x="5" y="7" width="14" height="14" rx="3"/><path d="M9 7V5a3 3 0 0 1 6 0v2M8 14h8v4H8zM5 11h14"/></svg> Alumnat (8)
           </button>
         </div>
 
         <div class="filters-bar" role="group" aria-label="Filtres d'estat">
-          <button class="filter-pill active" data-filter="all">Tots</button>
-          <button class="filter-pill" data-filter="pending">Pendents</button>
-          <button class="filter-pill" data-filter="done">Superats</button>
+          <button class="filter-pill active" data-filter="all" aria-pressed="true">Tots</button>
+          <button class="filter-pill" data-filter="pending" aria-pressed="false">Pendents</button>
+          <button class="filter-pill" data-filter="done" aria-pressed="false">Superats</button>
         </div>
       </div>
 
-      <div class="scenarios-grid" id="scenarios-grid"></div>
+      <div class="scenarios-grid" id="scenarios-grid" role="tabpanel" aria-labelledby="tab-professorat"></div>
     </section>
 
     <!-- =======================================================================
@@ -352,7 +352,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
         <div class="dialogue-box" id="dialogue-box"><div class="dialogue-content">
           <div class="dialogue-header">
             <span class="speaker-pill" id="speaker-pill">Parlant</span>
-            <button class="comic-btn btn-ochre" id="btn-hint" style="padding:5px 11px;font-size:0.82rem;">
+            <button class="comic-btn btn-ochre" id="btn-hint" aria-expanded="false" aria-controls="hint-postit" style="padding:5px 11px;font-size:0.82rem;">
               <svg class="ui-icon" aria-hidden="true" viewBox="0 0 24 24"><path d="M9 17c0-3-4-4-4-8a7 7 0 0 1 14 0c0 4-4 5-4 8M9 18h6M10 21h4"/></svg> Pista tàctica
             </button>
           </div>
@@ -366,7 +366,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
         <div class="choices-grid" id="choices-grid"></div>
 
         <!-- Retroacció immediata -->
-        <div class="feedback-panel" id="feedback-panel">
+        <div class="feedback-panel" id="feedback-panel" tabindex="-1">
           <div class="feedback-top">
             <span class="strategy-badge" id="fb-strategy">Assertivitat lingüística</span>
             <div class="deltas-row" id="fb-deltas"></div>
@@ -379,7 +379,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
         </div>
 
         <!-- Resum d'escena -->
-        <div class="summary-card" id="summary-card">
+        <div class="summary-card" id="summary-card" tabindex="-1">
           <h2 style="font-family:var(--font-display);font-size:1.35rem;margin-bottom:4px;" id="sum-title">Escena completada!</h2>
           <p style="font-size:0.9rem;color:var(--muted);" id="sum-sub"></p>
           <div class="summary-grid">
@@ -403,7 +403,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
     <!-- =======================================================================
          VISTA 3: INFORME FINAL IMPRIMIBLE I COMPARTIBLE
          ======================================================================= -->
-    <section id="view-report" class="view">
+    <section id="view-report" class="view" tabindex="-1">
       <div class="report-wrap">
         <div class="report-toolbar">
           <button class="comic-btn btn-cream" id="btn-report-back">← Tornar al mapa</button>
@@ -1415,6 +1415,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
     function switchView(viewId) {
       document.querySelectorAll('.view').forEach(v => v.classList.remove('active'));
       document.getElementById(viewId).classList.add('active');
+      if (viewId === 'view-hub') document.getElementById(`tab-${activeTab}`).focus();
       window.scrollTo({ top: 0, behavior: 'smooth' });
     }
 
@@ -1514,6 +1515,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       document.getElementById('dialogue-text').textContent = turn.dialogue;
       document.getElementById('hint-text').textContent = turn.hint;
       document.getElementById('hint-postit').classList.remove('open');
+      document.getElementById('btn-hint').setAttribute('aria-expanded', 'false');
       document.getElementById('dialogue-box').style.display = 'block';
       document.getElementById('feedback-panel').classList.remove('open');
 
@@ -1536,6 +1538,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       grid.querySelectorAll('.choice-btn').forEach(btn => {
         btn.addEventListener('click', () => handleChoice(Number(btn.dataset.idx)));
       });
+      grid.querySelector('.choice-btn')?.focus();
     }
 
     function handleChoice(idx) {
@@ -1580,6 +1583,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
 
       const nextBtn = document.getElementById('btn-next-turn');
       nextBtn.textContent = currentTurnIdx < currentScene.turns.length - 1 ? 'Següent torn →' : 'Veure resum d\'escena →';
+      fb.focus();
     }
 
     function finishScenario() {
@@ -1606,6 +1610,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       nextBtn.dataset.nextId = nextSc.id;
 
       document.getElementById('summary-card').classList.add('open');
+      document.getElementById('summary-card').focus();
     }
 
     /* =========================================================================
@@ -1692,6 +1697,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       SoundFX.play('click');
       renderReport();
       switchView('view-report');
+      document.getElementById('view-report').focus();
     });
 
     document.getElementById('tab-professorat').addEventListener('click', () => {
@@ -1699,6 +1705,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       activeTab = 'professorat';
       document.getElementById('tab-professorat').className = 'tab-btn active-prof';
       document.getElementById('tab-alumnat').className = 'tab-btn';
+      updateTabs();
       renderHub();
     });
 
@@ -1707,14 +1714,37 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       activeTab = 'alumnat';
       document.getElementById('tab-alumnat').className = 'tab-btn active-alum';
       document.getElementById('tab-professorat').className = 'tab-btn';
+      updateTabs();
       renderHub();
+    });
+
+    function updateTabs() {
+      ['professorat', 'alumnat'].forEach(name => {
+        const tab = document.getElementById(`tab-${name}`);
+        const selected = name === activeTab;
+        tab.setAttribute('aria-selected', String(selected));
+        tab.tabIndex = selected ? 0 : -1;
+      });
+      document.getElementById('scenarios-grid').setAttribute('aria-labelledby', `tab-${activeTab}`);
+    }
+    document.querySelector('.tabs-bar').addEventListener('keydown', e => {
+      if (!['ArrowLeft', 'ArrowRight', 'Home', 'End'].includes(e.key)) return;
+      e.preventDefault();
+      const target = e.key === 'Home' ? 'professorat' : e.key === 'End' ? 'alumnat' : activeTab === 'professorat' ? 'alumnat' : 'professorat';
+      const tab = document.getElementById(`tab-${target}`);
+      tab.click();
+      tab.focus();
     });
 
     document.querySelectorAll('.filter-pill').forEach(btn => {
       btn.addEventListener('click', () => {
         SoundFX.play('click');
         activeFilter = btn.dataset.filter;
-        document.querySelectorAll('.filter-pill').forEach(b => b.classList.remove('active'));
+        document.querySelectorAll('.filter-pill').forEach(b => {
+          b.classList.remove('active');
+          b.setAttribute('aria-pressed', 'false');
+        });
+        btn.setAttribute('aria-pressed', 'true');
         btn.classList.add('active');
         renderHub();
       });
@@ -1722,7 +1752,8 @@ button:disabled { opacity: .38; cursor: not-allowed; }
 
     document.getElementById('btn-hint').addEventListener('click', () => {
       SoundFX.play('hint');
-      document.getElementById('hint-postit').classList.toggle('open');
+      const open = document.getElementById('hint-postit').classList.toggle('open');
+      document.getElementById('btn-hint').setAttribute('aria-expanded', String(open));
     });
 
     document.getElementById('btn-next-turn').addEventListener('click', () => {
@@ -1745,18 +1776,32 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       startScenario(e.currentTarget.dataset.nextId);
     });
 
+    // Modal de reinici: conserva i retorna el focus, i el manté dins el diàleg.
+    const resetModal = document.getElementById('reset-modal');
+    const resetButton = document.getElementById('btn-reset');
+    function closeResetModal() {
+      resetModal.classList.remove('open');
+      resetButton.focus();
+    }
+    resetModal.addEventListener('keydown', e => {
+      if (e.key === 'Escape') { e.preventDefault(); closeResetModal(); return; }
+      if (e.key !== 'Tab') return;
+      const buttons = Array.from(resetModal.querySelectorAll('button:not(:disabled)'));
+      const first = buttons[0], last = buttons[buttons.length - 1];
+      if (e.shiftKey && document.activeElement === first) { e.preventDefault(); last.focus(); }
+      else if (!e.shiftKey && document.activeElement === last) { e.preventDefault(); first.focus(); }
+    });
     // Modal de reinici (sense confirm)
     document.getElementById('btn-reset').addEventListener('click', () => {
       SoundFX.play('click');
-      document.getElementById('reset-modal').classList.add('open');
+      resetModal.classList.add('open');
+      document.getElementById('btn-reset-cancel').focus();
     });
-    document.getElementById('btn-reset-cancel').addEventListener('click', () => {
-      document.getElementById('reset-modal').classList.remove('open');
-    });
+    document.getElementById('btn-reset-cancel').addEventListener('click', closeResetModal);
     document.getElementById('btn-reset-confirm').addEventListener('click', () => {
       progress = { completed: {} };
       saveProgress();
-      document.getElementById('reset-modal').classList.remove('open');
+      closeResetModal();
       renderHub();
       switchView('view-hub');
       showToast('Progrés reiniciat correctament.');

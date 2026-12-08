@@ -37,6 +37,9 @@ button:disabled { opacity: .38; cursor: not-allowed; }
 .btn-cream { background: #27343d; }
 .ui-icon { width: 17px; height: 17px; flex-shrink: 0; vertical-align: -.2em; display: inline-block; fill: none; stroke: currentColor; stroke-width: 1.6; stroke-linecap: round; stroke-linejoin: round; }
 .container { width: min(100%, 1384px); margin: 0 auto; padding: 28px 36px 64px; }
+.site-footer { max-width: 1312px; margin: 0 auto; padding: 22px 36px 32px; border-top: 1px solid var(--line); color: var(--muted); font-size: .82rem; line-height: 1.6; }
+.site-footer a { color: var(--blue); text-decoration: underline; text-underline-offset: .16em; }
+.site-footer a:focus-visible { outline: 3px solid var(--ochre); outline-offset: 4px; }
 .view { display: none; }
 .view.active { display: block; animation: fadeIn .25s ease both; }
 @keyframes fadeIn { from { opacity: 0; transform: translateY(5px); } to { opacity: 1; transform: translateY(0); } }
@@ -235,7 +238,7 @@ button:disabled { opacity: .38; cursor: not-allowed; }
 @media print {
   :root { color-scheme: light; --ink: #17262d; --muted: #52616a; --blue: #236078; --ochre: #785820; --olive: #2b6b4c; --terracotta: #97533d; }
   body { background: white !important; color: #17262d !important; }
-  .topbar,.report-toolbar,.toast,.modal-backdrop,#view-hub,#view-game { display: none !important; }
+  .topbar,.report-toolbar,.toast,.modal-backdrop,.site-footer,#view-hub,#view-game { display: none !important; }
   #view-report { display: block !important; }
   .container,.report-wrap { max-width: 100% !important; padding: 0 !important; margin: 0 !important; }
   .report-sheet { background: white; border: 1px solid #657783; border-top: 3px solid #17262d; padding: 18px; }
@@ -454,6 +457,10 @@ button:disabled { opacity: .38; cursor: not-allowed; }
       </div>
     </section>
   </main>
+
+  <footer class="site-footer">
+    <p><strong>Mantenim el tipus!</strong> és un joc de codi obert creat per <strong>Josep R. Cerdà (@pepcerda)</strong> i compartit amb llicència MIT. Pots consultar-ne el codi al <a href="https://github.com/pepmaura/Mantenim-el-tipus--prim-ria">repositori de GitHub</a>.</p>
+  </footer>
 
   <!-- Modal propi de confirmació (sense window.confirm) -->
   <div class="modal-backdrop" id="reset-modal" role="dialog" aria-modal="true" aria-labelledby="reset-title">
